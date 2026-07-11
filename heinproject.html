@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#yesbtn {
+  background-color: #ff4d6d;
+  color: white;
+  font-size: 18px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#nobtn {
+  background-color: #ccc;
+  color: #555;
+  font-size: 18px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesbtn:hover {
+  transform: scale(1.1);
+}
+#nobtn:hover {
+  background-color: #bbb;
+}
+
+body{
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  flex-direction: column;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+h1{
+  color: white;
+  margin: 10px;
+}
+
+p{
+  color: white;
+  font-size: 20px;
+}
+
+.btn-group{
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+img{
+  width: 200px;
+  border-radius: 15px;
+  margin-top: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<h1>Honey 💕</h1>
+
+<p>Will you be my girlfriend?</p>
+
+<img src="mine.jpg" alt="cat">
+
+<div class="btn-group">
+  <button id="yesbtn">Yes 😁</button>
+  <button id="nobtn">No 🥺</button>
+</div>
+
+<script>
+let scale = 1;
+let noClicks = 0;
+
+// messages
+const messages = [
+  "No 🥺",
+  "Are you sure? 😢",
+  "Really sure? 😭",
+  "Think again 😤",
+  "Don't do this 💔",
+  "I'm getting sad 😞",
+  "Last chance 😠",
+  "You can't escape 😏",
+  "Just press YES 😆",
+];
+
+document.getElementById("nobtn").onclick = function () {
+    noClicks++;
+
+    const yesBtn = document.getElementById("yesbtn");
+
+    // YES button grow
+    scale += 0.25;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    // NO button shrink
+    this.style.transform = `scale(${1 - noClicks * 0.08})`;
+
+    // message change
+    if (noClicks < messages.length) {
+        this.innerText = messages[noClicks];
+    }
+
+    // disappear at end
+    if (noClicks >= messages.length - 1) {
+        // this.innerText = "😵";
+        setTimeout(() => {
+            this.style.display = "none";
+        }, 800);
+    }
+};
+
+const yesbtn = document.getElementById("yesbtn");
+
+yesbtn.addEventListener("click", () => {
+    window.location.href = "heinproject2.html";
+});
+</script>
+
+</body>
+</html>
